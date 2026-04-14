@@ -1,4 +1,5 @@
-export const removeBackground = (imageUrl) => {
+// Accept an optional `isDark` boolean to decide logo pixel color
+export const removeBackground = (imageUrl, isDark = true) => {
   return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => {
@@ -18,8 +19,13 @@ export const removeBackground = (imageUrl) => {
         const targetG = data[1];
         const targetB = data[2];
         
-        // We use a generous threshold (45) to successfully erase slight anti-aliasing artifact halos 
+        // Generous threshold to catch anti-aliasing around the logo edges
         const threshold = 45;
+
+        // In dark mode → paint logo white; in light mode → paint logo near-black
+        const logoR = isDark ? 255 : 20;
+        const logoG = isDark ? 255 : 20;
+        const logoB = isDark ? 255 : 20;
         
         for (let i = 0; i < data.length; i += 4) {
           const r = data[i];
@@ -29,20 +35,18 @@ export const removeBackground = (imageUrl) => {
           if (Math.abs(r - targetR) <= threshold && 
               Math.abs(g - targetG) <= threshold && 
               Math.abs(b - targetB) <= threshold) {
-            data[i + 3] = 0; // Turn alpha channel entirely transparent
+            data[i + 3] = 0; // Fully transparent background
           } else {
-            // Since it's against a dark theme, change the drawn pixels to bright white!
-            data[i] = 255;     // R
-            data[i + 1] = 255; // G
-            data[i + 2] = 255; // B
-            // leave alpha channel untouched
+            // Re-color logo pixels based on current theme
+            data[i]     = logoR;
+            data[i + 1] = logoG;
+            data[i + 2] = logoB;
           }
         }
         
         ctx.putImageData(imageData, 0, 0);
         resolve(canvas.toDataURL('image/png'));
       } catch (err) {
-        // Fallback to original image if anything goes securely wrong
         resolve(imageUrl);
       }
     };

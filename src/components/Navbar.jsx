@@ -12,11 +12,12 @@ export default function Navbar() {
   const [displayLogo, setDisplayLogo] = useState(rawLogoUrl);
 
   useEffect(() => {
-    // Dynamically remove background from the uploaded logo!
-    removeBackground(rawLogoUrl).then(setTransparentUrl => {
-      setDisplayLogo(setTransparentUrl);
+    // Re-process logo color whenever theme changes
+    const isDark = theme === 'dark';
+    removeBackground(rawLogoUrl, isDark).then(url => {
+      setDisplayLogo(url);
     });
-  }, []);
+  }, [theme]);
 
   useEffect(() => {
     if (theme === 'dark') {

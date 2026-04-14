@@ -29,10 +29,17 @@ export default function Footer() {
   const [displayLogo, setDisplayLogo] = useState(rawLogoUrl);
 
   useEffect(() => {
-    // Dynamically remove background from the uploaded logo!
-    removeBackground(rawLogoUrl).then(setTransparentUrl => {
-      setDisplayLogo(setTransparentUrl);
-    });
+    const applyLogo = () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      removeBackground(rawLogoUrl, isDark).then(url => setDisplayLogo(url));
+    };
+
+    applyLogo();
+
+    // Watch for theme class changes on <html>
+    const observer = new MutationObserver(applyLogo);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
   }, []);
 
   const socialMedias = [
