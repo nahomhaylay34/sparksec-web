@@ -1,12 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
-import { Shield, Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
+import { removeBackground } from '../utils/removeBg';
+import rawLogoUrl from '../assets/images/logo.jpg';
 import './Navbar.css';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+  const [displayLogo, setDisplayLogo] = useState(rawLogoUrl);
+
+  useEffect(() => {
+    // Dynamically remove background from the uploaded logo!
+    removeBackground(rawLogoUrl).then(setTransparentUrl => {
+      setDisplayLogo(setTransparentUrl);
+    });
+  }, []);
 
   useEffect(() => {
     if (theme === 'dark') {
@@ -41,7 +51,11 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? 'scrolled glass' : ''}`}>
       <div className="nav-content">
         <div className="logo-container">
-          <Shield className="logo-icon" size={32} />
+          <img 
+            src={displayLogo} 
+            alt="SparkSec Logo" 
+            style={{ height: '54px', width: 'auto', objectFit: 'contain', marginRight: '6px' }} 
+          />
           <span className="logo-text">SPARK<span className="text-gradient">SEC</span></span>
         </div>
 

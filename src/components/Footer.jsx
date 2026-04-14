@@ -1,6 +1,7 @@
-import React from 'react';
-import { Shield } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
+import { removeBackground } from '../utils/removeBg';
+import rawLogoUrl from '../assets/images/logo.jpg';
 import './Footer.css';
 
 // Social Icons
@@ -25,11 +26,20 @@ const FacebookIcon = () => (
 );
 
 export default function Footer() {
+  const [displayLogo, setDisplayLogo] = useState(rawLogoUrl);
+
+  useEffect(() => {
+    // Dynamically remove background from the uploaded logo!
+    removeBackground(rawLogoUrl).then(setTransparentUrl => {
+      setDisplayLogo(setTransparentUrl);
+    });
+  }, []);
+
   const socialMedias = [
-    { name: 'Instagram', icon: <InstagramIcon />, url: '#' },
+    { name: 'Instagram', icon: <InstagramIcon />, url: 'https://www.instagram.com/sparkctv?igsh=cWdyM3EyaDNobGF6' },
     { name: 'WhatsApp', icon: <WhatsAppIcon />, url: '#' },
-    { name: 'TikTok', icon: <TikTokIcon />, url: '#' },
-    { name: 'Telegram', icon: <TelegramIcon />, url: '#' },
+    { name: 'TikTok', icon: <TikTokIcon />, url: 'https://www.tiktok.com/@sparkcctv?_r=1&_t=ZS-95WxlyjWoRp' },
+    { name: 'Telegram', icon: <TelegramIcon />, url: 'https://t.me/sparkse0' },
     { name: 'Facebook', icon: <FacebookIcon />, url: '#' },
   ];
 
@@ -37,8 +47,12 @@ export default function Footer() {
     <footer className="footer section">
       <div className="footer-grid">
         <div className="footer-brand">
-          <div className="logo-container">
-            <Shield className="logo-icon" size={32} />
+          <div className="logo-container" style={{ marginBottom: '1.5rem' }}>
+            <img 
+              src={displayLogo} 
+              alt="SparkSec Logo" 
+              style={{ height: '54px', width: 'auto', objectFit: 'contain', marginRight: '6px' }} 
+            />
             <span className="logo-text">SPARK<span className="text-gradient">SEC</span></span>
           </div>
           <p className="footer-tagline">
@@ -46,7 +60,14 @@ export default function Footer() {
           </p>
           <div className="social-links-2d">
             {socialMedias.map((social, index) => (
-              <a key={index} href={social.url} className="social-icon" aria-label={social.name}>
+              <a 
+                key={index} 
+                href={social.url} 
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-icon" 
+                aria-label={social.name}
+              >
                 {social.icon}
               </a>
             ))}
@@ -66,10 +87,11 @@ export default function Footer() {
         <div className="footer-contact">
           <h4>Contact Info</h4>
           <ul>
-            <li>Bole, Addis Ababa</li>
-            <li>Ethiopia</li>
-            <li>+251 900 000 000</li>
-            <li>info@sparksecurity.com</li>
+            <li>Ethiopia, Addis Ababa, Bole</li>
+            <li>Sheger Building, 1st Floor</li>
+            <li>+251 919 481 688</li>
+            <li>+251 970 217 223</li>
+            <li>info.sparksecurity@gmail.com</li>
           </ul>
         </div>
       </div>

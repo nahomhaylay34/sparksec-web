@@ -22,7 +22,7 @@
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--glass-bg);
   padding: 0.5rem 1rem;
   border-radius: 20px;
   color: var(--text-muted);
@@ -50,9 +50,9 @@
   top: 50%;
   left: 30px;
   transform: translateY(-50%);
-  background: rgba(15, 23, 42, 0.9);
+  background: var(--c-dark-bg);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(59, 130, 246, 0.4);
+  border: 1px solid var(--c-border);
   padding: 1rem;
   border-radius: 12px;
   width: max-content;

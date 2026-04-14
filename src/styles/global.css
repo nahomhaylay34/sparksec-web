@@ -1,13 +1,30 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap');
 
 :root {
-  --bg-primary: #020617; /* Very dark blue/black */
-  --bg-secondary: #0f172a; /* Dark blue */
+  /* LIGHT MODE (Default) */
+  --bg-primary: #f8fafc; 
+  --bg-secondary: #e2e8f0; 
+  --accent-blue: #2563eb; 
+  --accent-green: #16a34a;
+  --text-main: #0f172a; 
+  --text-muted: #475569;
+  --nav-height: 80px;
+  
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.1);
+}
+
+html.dark {
+  /* DARK MODE */
+  --bg-primary: #020617; 
+  --bg-secondary: #0f172a; 
   --accent-blue: #3b82f6;
   --accent-green: #22c55e;
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
-  --nav-height: 80px;
+  
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
 }
 
 * {
@@ -22,11 +39,13 @@ body {
   color: var(--text-main);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Poppins', sans-serif;
   color: var(--text-main);
+  transition: color 0.3s ease;
 }
 
 a {
@@ -48,10 +67,11 @@ ul {
 
 /* Glassmorphism helpers */
 .glass {
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--glass-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-border);
+  transition: background 0.3s ease, border 0.3s ease;
 }
 
 .btn-primary {
@@ -142,4 +162,18 @@ ul {
   .section-title {
     font-size: 2rem;
   }
+}
+
+:root {
+  --c-dark-bg: rgba(255, 255, 255, 0.8);
+  --c-border: rgba(0, 0, 0, 0.1);
+  --c-card: rgba(240, 244, 248, 0.7);
+  --c-icon-bg: rgba(0, 0, 0, 0.05);
+}
+
+html.dark {
+  --c-dark-bg: rgba(15, 23, 42, 0.9);
+  --c-border: rgba(255, 255, 255, 0.1);
+  --c-card: rgba(20, 20, 20, 0.6);
+  --c-icon-bg: rgba(255, 255, 255, 0.05);
 }

@@ -1,5 +1,5 @@
 .footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--c-border);
   background: var(--bg-primary);
   padding-bottom: 2rem !important;
 }
@@ -28,9 +28,9 @@
 .social-icon {
   width: 44px;
   height: 44px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--c-icon-bg);
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--c-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,7 +83,7 @@
   justify-content: space-between;
   align-items: center;
   padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--c-border);
   color: var(--text-muted);
   font-size: 0.9rem;
 }

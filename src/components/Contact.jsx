@@ -72,8 +72,8 @@ export default function Contact() {
               <Phone className="info-icon" />
               <div>
                 <h4>Call Us</h4>
-                <a href="tel:+251900000000">+251 900 000 000</a><br/>
-                <a href="tel:+251911111111">+251 911 111 111</a>
+                <a href="tel:+251919481688">+251 919 481 688</a><br/>
+                <a href="tel:+251970217223">+251 970 217 223</a>
               </div>
             </div>
             
@@ -81,7 +81,7 @@ export default function Contact() {
               <Mail className="info-icon" />
               <div>
                 <h4>Email Us</h4>
-                <a href="mailto:info@sparksecurity.com">info@sparksecurity.com</a>
+                <a href="mailto:info.sparksecurity@gmail.com">info.sparksecurity@gmail.com</a>
               </div>
             </div>
             
@@ -89,7 +89,7 @@ export default function Contact() {
               <MapPin className="info-icon" />
               <div>
                 <h4>Address</h4>
-                <p>Bole, Addis Ababa, Ethiopia</p>
+                <p>Ethiopia, Addis Ababa, Bole<br/>Sheger Building, 1st Floor</p>
               </div>
             </div>
           </div>
